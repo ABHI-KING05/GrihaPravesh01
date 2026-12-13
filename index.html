@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>गृह प्रवेश निमंत्रण | साह परिवार, मुजफ्फरपुर</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@300;400;500;600;700&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #1a0608;
+      --bg-maroon: #360b10;
+      --card-glass: rgba(45, 10, 15, 0.72);
+      --gold-light: #ffe28a;
+      --gold-main: #d4af37;
+      --gold-dark: #996515;
+      --saffron: #ff7b00;
+      --cream: #fff8eb;
+      --text-muted: #e6cfa7;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #4a0e16 0%, #1c0508 65%, #0f0204 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Floating Petals Canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Decorative Mandala Backdrop */
+    .mandala-bg {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 520px;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+      animation: spinSlow 60s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    /* Entry Curtain / Sacred Seal Overlay */
+    #welcome-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at center, #3d0c12 0%, #140305 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #welcome-curtain.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-frame {
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      border-radius: 28px;
+      padding: 36px 24px;
+      max-width: 400px;
+      width: 100%;
+      background: rgba(25, 4, 7, 0.7);
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.2), inset 0 0 25px rgba(212, 175, 55, 0.1);
+      position: relative;
+    }
+
+    .mantra-top {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(255, 180, 0, 0.4);
+    }
+
+    .ganesh-emblem {
+      width: 92px;
+      height: 92px;
+      margin: 10px auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 226, 138, 0.22), transparent 70%);
+      border: 2px solid var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 0 35px rgba(255, 215, 0, 0.65); }
+    }
+
+    .open-btn {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 50%, #d4af37 100%);
+      color: #2b070a;
+      border: none;
+      padding: 14px 32px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(255, 200, 55, 0.65);
+    }
+
+    /* Music Toggle Floating Button */
+    .music-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      background: rgba(34, 6, 10, 0.92);
+      border: 1.5px solid var(--gold-main);
+      color: var(--gold-light);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65), 0 0 15px rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .music-bar:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+
+    .music-icon-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f6d365, #d4af37);
+      color: #2b070a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    .music-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--gold-light);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .music-bar.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.7s infinite ease-in-out; }
+    .music-bar.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.5s infinite ease-in-out 0.15s; }
+    .music-bar.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.8s infinite ease-in-out 0.3s; }
+    .music-bar.playing .eq-bars span:nth-child(4) { animation: eqBounce 0.6s infinite ease-in-out 0.1s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* Swaying Temple Bells & Flickering Diya */
+    .hanging-bell {
+      position: absolute;
+      top: -4px;
+      width: 34px;
+      height: 54px;
+      transform-origin: top center;
+      animation: swayBell 3.4s ease-in-out infinite;
+      opacity: 0.9;
+    }
+
+    .hanging-bell.left { left: 16px; }
+    .hanging-bell.right { right: 16px; animation-delay: 1.7s; }
+
+    @keyframes swayBell {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    .diya-flame {
+      transform-origin: center bottom;
+      animation: flickerFlame 1.4s infinite alternate ease-in-out;
+    }
+
+    @keyframes flickerFlame {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.92; }
+      50% { transform: scale(1.08, 1.14) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.96, 1.04) rotate(-1deg); opacity: 0.88; }
+    }
+
+    .shloka-card {
+      text-align: center;
+      font-family: 'Yatra One', cursive;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--gold-light);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(255, 123, 0, 0.08));
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 18px;
+      padding: 14px 12px;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .corner-filigree {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-color: rgba(255, 226, 138, 0.55);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .cf-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; border-top-left-radius: 8px; }
+    .cf-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; border-top-right-radius: 8px; }
+    .cf-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; border-bottom-left-radius: 8px; }
+    .cf-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; border-bottom-right-radius: 8px; }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px 16px 80px;
+    }
+
+    /* Toran / Decorative Top Border */
+    .toran-bar {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .shree-ganesh {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 12px rgba(255, 166, 0, 0.5);
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 26px;
+      padding: 26px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(212, 175, 55, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
+
+    .title-main {
+      font-family: 'Rozha One', serif;
+      font-size: 2.35rem;
+      text-align: center;
+      background: linear-gradient(to bottom, #fff3b0, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin: 8px 0 6px;
+    }
+
+    .subtitle-tag {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .blessing-text {
+      text-align: center;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px dashed rgba(212, 175, 55, 0.3);
+    }
+
+    .blessing-text strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    .section-heading {
+      font-family: 'Yatra One', cursive;
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .section-heading span.line {
+      height: 1px;
+      width: 36px;
+      background: linear-gradient(90deg, transparent, var(--gold-main));
+    }
+
+    .section-heading span.line.right {
+      background: linear-gradient(90deg, var(--gold-main), transparent);
+    }
+
+    /* SCRATCH CARD SECTION */
+    .scratch-instruction {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 155px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--gold-main);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.25);
+      user-select: none;
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #59111a 0%, #260509 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      z-index: 1;
+    }
+
+    .secret-badge {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.15);
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .secret-date {
+      font-family: 'Rozha One', serif;
+      font-size: 2rem;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(255, 200, 0, 0.5);
+      line-height: 1.15;
+    }
+
+    .secret-day {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+
+    #scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reveal-hint-btn {
+      display: block;
+      margin: 10px auto 0;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Countdown Grid */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .time-box {
+      background: rgba(20, 4, 6, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .time-val {
+      font-family: 'Rozha One', serif;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .time-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Program Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .event-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 14px;
+      border-radius: 18px;
+    }
+
+    .event-icon {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(255, 123, 0, 0.2));
+      border: 1px solid var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .event-info h3 {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .event-info p {
+      font-size: 0.88rem;
+      color: var(--cream);
+      opacity: 0.9;
+    }
+
+    /* Family / Darshanabhilashi & Vineet */
+    .family-box {
+      text-align: center;
+    }
+
+    .vineet-highlight {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(90, 15, 24, 0.45));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .role-tag {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .host-name {
+      font-family: 'Rozha One', serif;
+      font-size: 1.65rem;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .relatives-list {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--cream);
+      padding: 0 8px;
+    }
+
+    .relatives-list span {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin: 4px 3px;
+      font-size: 0.88rem;
+    }
+
+    /* Venue & Action Buttons */
+    .address-text {
+      text-align: center;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f6d365 0%, #d4af37 100%);
+      color: #260508;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+    }
+
+    .btn-whatsapp {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #fff;
+      font-size: 0.95rem;
+      padding: 14px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Marigold Petals -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Rotating Sacred Mandala -->
+  <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="95" stroke="#d4af37" stroke-width="1" stroke-dasharray="4 4"/>
+    <circle cx="100" cy="100" r="78" stroke="#d4af37" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="55" stroke="#d4af37" stroke-width="1"/>
+    <polygon points="100,10 125,75 190,100 125,125 100,190 75,125 10,100 75,75" stroke="#d4af37" stroke-width="1.2" fill="none"/>
+    <polygon points="100,25 140,60 175,100 140,140 100,175 60,140 25,100 60,60" stroke="#ffe28a" stroke-width="0.8" fill="none"/>
+  </svg>
+
+  <!-- Sacred Welcome Seal Curtain -->
+  <div id="welcome-curtain">
+    <div class="curtain-frame">
+      <div class="corner-filigree cf-tl"></div>
+      <div class="corner-filigree cf-tr"></div>
+      <div class="corner-filigree cf-bl"></div>
+      <div class="corner-filigree cf-br"></div>
+      <div class="mantra-top">॥ श्री गणेशाय नमः ॥</div>
+      <div class="ganesh-emblem" style="width: 112px; height: 112px;">
+        <!-- Intricate Artistic Lord Ganesha Golden Emblem SVG -->
+        <svg width="76" height="76" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sacred Tilak & Crown -->
+          <path d="M36 22C42 12 58 12 64 22" stroke="#ffe28a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M42 15C46 8 54 8 58 15" stroke="#ff9e2c" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="50" cy="9" r="2.5" fill="#ffe28a"/>
+          <!-- Forehead & Tilak -->
+          <path d="M33 34C33 24 67 24 67 34" stroke="#ffe28a" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M50 25V34M46 28H54" stroke="#ff6b00" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Left & Right Ears -->
+          <path d="M31 35C18 33 14 48 24 57C28 60 32 56 33 51" stroke="#d4af37" stroke-width="3" stroke-linecap="round" fill="rgba(212,175,55,0.12)"/>
+          <path d="M69 35C82 33 86 48 76 57C72 60 68 56 67 51" stroke="#d4af37" stroke-width="3" stroke-linecap="round" fill="rgba(212,175,55,0.12)"/>
+          <!-- Eyes -->
+          <path d="M38 41C40 39 44 39 46 41" stroke="#ffe28a" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M54 41C56 39 60 39 62 41" stroke="#ffe28a" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Curved Trunk (Vamamukhi) -->
+          <path d="M46 46C46 57 45 68 37 72C31 75 27 70 30 65C32 62 36 63 36 66" stroke="#ffe28a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M54 46C54 55 52 63 47 68" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Tusks -->
+          <path d="M39 54L34 57" stroke="#fff8eb" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M60 54L64 56" stroke="#fff8eb" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Lotus Base -->
+          <path d="M26 82C38 77 62 77 74 82" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M34 87C44 84 56 84 66 87" stroke="#ff9e2c" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 4px;">॥ श्री गणेश वंदना एवं सप्रेम निमंत्रण ॥</p>
+      <h2 style="font-family: 'Rozha One', serif; font-size: 1.95rem; color: var(--gold-light); letter-spacing: 0.5px;">गृह प्रवेश पूजा</h2>
+      <p style="font-size: 0.88rem; color: var(--cream); margin-top: 6px; opacity: 0.9;">साह परिवार • मुजफ्फरपुर (बिहार)</p>
+      <button class="open-btn" onclick="openInvitation()">निमंत्रण खोलें एवं संगीत सुनें 🪔</button>
+    </div>
+  </div>
+
+  <!-- Floating Shri Ganesh Devotional Audio Bar -->
+  <div class="music-bar" id="music-bar" onclick="toggleAudio()" title="श्री गणेश संगीत चालू/बंद करें">
+    <div class="music-icon-circle" id="music-icon">▶</div>
+    <span class="music-label">श्री गणेश वंदना संगीत</span>
+    <div class="eq-bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Main Invitation Card Content -->
+  <main class="container">
+    <div class="toran-bar">
+      <div class="shree-ganesh">॥ श्री गणेशाय नमः ॥</div>
+    </div>
+
+    <!-- Header & Blessing Card -->
+    <section class="glass-card reveal-section visible">
+      <div class="corner-filigree cf-tl"></div>
+      <div class="corner-filigree cf-tr"></div>
+      <div class="corner-filigree cf-bl"></div>
+      <div class="corner-filigree cf-br"></div>
+
+      <!-- Swaying Temple Bells -->
+      <svg class="hanging-bell left" viewBox="0 0 40 64" fill="none">
+        <line x1="20" y1="0" x2="20" y2="16" stroke="#d4af37" stroke-width="2"/>
+        <path d="M12 36C12 24 28 24 28 36L33 46H7L12 36Z" fill="url(#bellGrad)" stroke="#ffe28a" stroke-width="1.5"/>
+        <circle cx="20" cy="49" r="3.5" fill="#ff9e2c"/>
+        <defs>
+          <linearGradient id="bellGrad" x1="7" y1="24" x2="33" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffe28a"/>
+            <stop offset="1" stop-color="#996515"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <svg class="hanging-bell right" viewBox="0 0 40 64" fill="none">
+        <line x1="20" y1="0" x2="20" y2="16" stroke="#d4af37" stroke-width="2"/>
+        <path d="M12 36C12 24 28 24 28 36L33 46H7L12 36Z" fill="url(#bellGrad2)" stroke="#ffe28a" stroke-width="1.5"/>
+        <circle cx="20" cy="49" r="3.5" fill="#ff9e2c"/>
+        <defs>
+          <linearGradient id="bellGrad2" x1="7" y1="24" x2="33" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffe28a"/>
+            <stop offset="1" stop-color="#996515"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div style="text-align: center; margin-top: 6px;">
+        <!-- Sacred Home, Kalash, Swastik & Flickering Diya Illustration -->
+        <svg width="96" height="86" viewBox="0 0 100 90" fill="none" style="margin: 0 auto 2px;">
+          <!-- Roof & Kalash -->
+          <path d="M16 42L50 15L84 42" stroke="#ffe28a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M25 38V72H75V38" stroke="#d4af37" stroke-width="2.8" stroke-linejoin="round"/>
+          <!-- Sacred Arch Door -->
+          <path d="M40 72V50C40 44.477 44.477 40 50 40C55.523 40 60 44.477 60 50V72" stroke="#ffe28a" stroke-width="2.5"/>
+          <!-- Kalash on Top -->
+          <circle cx="50" cy="28" r="4.5" fill="#ff9e2c" stroke="#ffe28a" stroke-width="1.2"/>
+          <path d="M45 23C47 19 53 19 55 23" stroke="#7cd992" stroke-width="2" stroke-linecap="round"/>
+          <!-- Glowing Diyas on Left & Right -->
+          <path d="M14 74C14 78 24 78 24 74H14Z" fill="#d4af37"/>
+          <path class="diya-flame" d="M19 64C16 68 17 73 19 73C21 73 22 68 19 64Z" fill="#ffae00"/>
+          <path d="M76 74C76 78 86 78 86 74H76Z" fill="#d4af37"/>
+          <path class="diya-flame" d="M81 64C78 68 79 73 81 73C83 73 84 68 81 64Z" fill="#ffae00"/>
+        </svg>
+      </div>
+      <h1 class="title-main">गृह प्रवेश पूजा</h1>
+      <div class="subtitle-tag">✨ नव निर्मित भवन का पावन शुभारंभ ✨</div>
+
+      <div class="shloka-card">
+        वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br/>
+        निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+      </div>
+
+      <div class="blessing-text">
+        <p style="margin-bottom: 8px; color: var(--gold-light); font-weight: 600;">सेवा में, श्रीयुत् मान्यवर,</p>
+        परमपिता परमेश्वर की असीम अनुकम्पा से हमारे <strong>नव निर्मित भवन</strong> में <strong>गृह प्रवेश पूजा</strong> एवं <strong>रुद्राभिषेक</strong> का पावन आयोजन किया गया है।<br/>
+        अतः उक्त शुभ अवसर पर सपरिवार उपस्थित होकर हमें अनुगृहीत करें।
+      </div>
+    </section>
+
+    <!-- Interactive Scratch Card for Date -->
+    <section class="glass-card reveal-section">
+      <div class="corner-filigree cf-tl"></div>
+      <div class="corner-filigree cf-tr"></div>
+      <h2 class="section-heading">
+        <span class="line"></span>
+        शुभ तिथि जानें
+        <span class="line right"></span>
+      </h2>
+      <p class="scratch-instruction">👇 नीचे दिए गए सुनहरे कार्ड को अपनी उंगली से स्क्रैच (Scratch) करें</p>
+
+      <div class="scratch-wrapper" id="scratch-box">
+        <div class="scratch-secret">
+          <span class="secret-badge">पावन मुहूर्त</span>
+          <div class="secret-date">20 जनवरी 2027</div>
+          <div class="secret-day">दिन — बुधवार</div>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <button class="reveal-hint-btn" id="skip-scratch" onclick="revealAllScratch()">सीधे तारीख देखें</button>
+
+      <!-- Live Countdown -->
+      <div class="countdown-grid" id="countdown">
+        <div class="time-box"><span class="time-val" id="cd-days">--</span><span class="time-lbl">दिन</span></div>
+        <div class="time-box"><span class="time-val" id="cd-hours">--</span><span class="time-lbl">घंटे</span></div>
+        <div class="time-box"><span class="time-val" id="cd-mins">--</span><span class="time-lbl">मिनट</span></div>
+        <div class="time-box"><span class="time-val" id="cd-secs">--</span><span class="time-lbl">सेकंड</span></div>
+      </div>
+    </section>
+
+    <!-- Maanglik Karyakram -->
+    <section class="glass-card reveal-section">
+      <div class="corner-filigree cf-tl"></div>
+      <div class="corner-filigree cf-tr"></div>
+      <h2 class="section-heading">
+        <span class="line"></span>
+        मांगलिक कार्यक्रम
+        <span class="line right"></span>
+      </h2>
+      <div class="timeline">
+        <div class="event-item">
+          <div class="event-icon">🪔</div>
+          <div class="event-info">
+            <h3>रुद्राभिषेक एवं गृह-प्रवेश पूजा</h3>
+            <p>प्रातः 9:00 बजे से (बुधवार, 20.01.2027)</p>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-icon">🍽️</div>
+          <div class="event-info">
+            <h3>संध्या प्रीतिभोज</h3>
+            <p>संध्या 6:00 बजे से आपके आगमन तक</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vineet & Darshanabhilashi -->
+    <section class="glass-card family-box reveal-section">
+      <div class="corner-filigree cf-tl"></div>
+      <div class="corner-filigree cf-tr"></div>
+      <h2 class="section-heading">
+        <span class="line"></span>
+        स्नेही परिजन
+        <span class="line right"></span>
+      </h2>
+
+      <div class="vineet-highlight">
+        <span class="role-tag">॥ विनीत ॥</span>
+        <div class="host-name">अनिल कुमार साह</div>
+      </div>
+
+      <span class="role-tag" style="margin-bottom: 10px;">॥ दर्शनाभिलाषी ॥</span>
+      <div class="relatives-list">
+        <span>सुजीत साह</span>
+        <span>रंजीत साह</span>
+        <span>गुलशन</span>
+        <span>अभिषेक</span>
+        <span>हर्ष राज</span>
+        <span>उत्कर्ष</span>
+        <span>अनमोल</span>
+        <span style="border-color: var(--gold-main); color: var(--gold-light); font-weight: 600;">एवं समस्त साह परिवार</span>
+      </div>
+    </section>
+
+    <!-- Venue & Contact -->
+    <section class="glass-card reveal-section">
+      <div class="corner-filigree cf-tl"></div>
+      <div class="corner-filigree cf-tr"></div>
+      <h2 class="section-heading">
+        <span class="line"></span>
+        कार्यक्रम स्थल
+        <span class="line right"></span>
+      </h2>
+      <p class="address-text">
+        <strong>साहू चौक, न्यू बाईपास (NH-22)</strong><br/>
+        ग्राम-मधुबनी, पो०-पताही (मुजफ्फरपुर), बिहार
+      </p>
+
+      <div class="action-grid">
+        <a class="btn-action btn-gold" href="https://www.google.com/maps/search/?api=1&query=Sahu+Chowk+New+Bypass+NH+22+Patahi+Muzaffarpur+Bihar" target="_blank" rel="noopener">
+          📍 लोकेशन देखें
+        </a>
+        <button class="btn-action btn-outline" onclick="downloadCalendar()">
+          📅 कैलेंडर में सेव करें
+        </button>
+        <a class="btn-action btn-outline" href="tel:+919835291275">
+          📞 9835291275
+        </a>
+        <a class="btn-action btn-outline" href="tel:+918789003282">
+          📞 8789003282
+        </a>
+        <a class="btn-action btn-whatsapp" href="https://wa.me/919835291275?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%20%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B2%20%E0%A4%9C%E0%A5%80%2C%2020%20%E0%A4%9C%E0%A4%A8%E0%A4%B5%E0%A4%B0%E0%A5%80%202027%20%E0%A4%95%E0%A5%8B%20%E0%A4%97%E0%A5%83%E0%A4%B9%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A5%87%E0%A4%B6%20%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A4%BE%20%E0%A4%95%E0%A4%BE%20%E0%A4%A8%E0%A4%BF%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%A3%20%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A5%A4%20%E0%A4%B9%E0%A4%AE%20%E0%A4%B8%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%9C%E0%A4%B0%E0%A5%82%E0%A4%B0%20%E0%A4%AA%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A5%87%E0%A4%82%E0%A4%97%E0%A5%87%E0%A5%A4" target="_blank" rel="noopener">
+          💬 WhatsApp पर अपनी उपस्थिति दर्ज करें
+        </a>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      आपके स्नेह और आशीर्वाद की प्रतीक्षा में — साह परिवार 🙏
+    </div>
+  </main>
+
+  <script>
+    /* 1. Authentic Shri Ganesh Vandana Devotional Music (Offline Web Audio API Synthesizer)
+       Combines:
+       - Deep Tanpura Drone (Sa - Pa - Sa)
+       - Auspicious Shankh (Conch) Opening Call
+       - Bansuri / Santoor Melody playing "Vakratunda Mahakaya / Jai Ganesh Deva" Raag Bhupali & Yaman motif
+       - Temple Ghanti (Manjira/Bell) & Soft Tabla/Pakhawaj pulse
+    */
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+    let droneNodes = [];
+    let masterGain = null;
+
+    function createReverbImpulse(ctx, duration = 2.2, decay = 2.5) {
+      const rate = ctx.sampleRate;
+      const length = rate * duration;
+      const impulse = ctx.createBuffer(2, length, rate);
+      for (let c = 0; c < 2; c++) {
+        const channel = impulse.getChannelData(c);
+        for (let i = 0; i < length; i++) {
+          channel[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+        }
+      }
+      return impulse;
+    }
+
+    function playShankhCall() {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = 'sawtooth';
+      osc2.type = 'triangle';
+      // Sacred Shankh pitch glide to Sa (261.63 Hz)
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(261.63, now + 0.45);
+      osc2.frequency.setValueAtTime(440, now);
+      osc2.frequency.exponentialRampToValueAtTime(523.25, now + 0.45);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(580, now);
+      filter.Q.setValueAtTime(3.2, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.09, now + 0.4);
+      gain.gain.setValueAtTime(0.08, now + 1.8);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+      osc.connect(filter);
+      osc2.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 3.3);
+      osc2.stop(now + 3.3);
+    }
+
+    function startTanpuraDrone() {
+      if (!audioCtx || !masterGain) return;
+      stopTanpuraDrone();
+      // Sa (130.81 Hz), Pa (196.00 Hz), High Sa (261.63 Hz)
+      const freqs = [130.81, 196.00, 261.63];
+      freqs.forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = i === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(i === 0 ? 0.045 : 0.025, audioCtx.currentTime + 1.5);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        osc.start();
+        droneNodes.push({ osc, gain });
+      });
+    }
+
+    function stopTanpuraDrone() {
+      droneNodes.forEach(({ osc, gain }) => {
+        try {
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
+          osc.stop(audioCtx.currentTime + 0.45);
+        } catch (e) {}
+      });
+      droneNodes = [];
+    }
+
+    function playBansuriAndBell(freq, duration = 0.7, withBell = false, withTabla = false) {
+      if (!audioCtx || !masterGain || !isPlaying) return;
+      const now = audioCtx.currentTime;
+
+      // 1. Warm Bansuri (Flute) Tone
+      const flute = audioCtx.createOscillator();
+      const vibrato = audioCtx.createOscillator();
+      const vibratoGain = audioCtx.createGain();
+      const fluteGain = audioCtx.createGain();
+
+      flute.type = 'sine';
+      flute.frequency.setValueAtTime(freq, now);
+
+      vibrato.type = 'sine';
+      vibrato.frequency.setValueAtTime(5.2, now);
+      vibratoGain.gain.setValueAtTime(3.5, now);
+      vibrato.connect(vibratoGain);
+      vibratoGain.connect(flute.frequency);
+
+      fluteGain.gain.setValueAtTime(0.001, now);
+      fluteGain.gain.linearRampToValueAtTime(0.11, now + 0.09);
+      fluteGain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.35);
+
+      flute.connect(fluteGain);
+      fluteGain.connect(masterGain);
+      flute.start(now);
+      vibrato.start(now);
+      flute.stop(now + duration + 0.4);
+      vibrato.stop(now + duration + 0.4);
+
+      // 2. Soft Santoor / Harmonium harmonic overtone
+      const harmonic = audioCtx.createOscillator();
+      const harmGain = audioCtx.createGain();
+      harmonic.type = 'triangle';
+      harmonic.frequency.setValueAtTime(freq * 2, now);
+      harmGain.gain.setValueAtTime(0.001, now);
+      harmGain.gain.linearRampToValueAtTime(0.032, now + 0.03);
+      harmGain.gain.exponentialRampToValueAtTime(0.0005, now + duration * 0.9);
+      harmonic.connect(harmGain);
+      harmGain.connect(masterGain);
+      harmonic.start(now);
+      harmonic.stop(now + duration);
+
+      // 3. Temple Ghanti / Manjira Chime
+      if (withBell) {
+        [1567.98, 2349.32].forEach((bFreq, idx) => {
+          const bell = audioCtx.createOscillator();
+          const bGain = audioCtx.createGain();
+          bell.type = 'sine';
+          bell.frequency.setValueAtTime(bFreq, now);
+          bGain.gain.setValueAtTime(0.001, now);
+          bGain.gain.linearRampToValueAtTime(idx === 0 ? 0.035 : 0.018, now + 0.01);
+          bGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+          bell.connect(bGain);
+          bGain.connect(masterGain);
+          bell.start(now);
+          bell.stop(now + 1.15);
+        });
+      }
+
+      // 4. Soft Tabla / Pakhawaj Bass Pulse
+      if (withTabla) {
+        const tabla = audioCtx.createOscillator();
+        const tGain = audioCtx.createGain();
+        tabla.type = 'sine';
+        tabla.frequency.setValueAtTime(145, now);
+        tabla.frequency.exponentialRampToValueAtTime(65, now + 0.18);
+        tGain.gain.setValueAtTime(0.001, now);
+        tGain.gain.linearRampToValueAtTime(0.09, now + 0.015);
+        tGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.25);
+        tabla.connect(tGain);
+        tGain.connect(masterGain);
+        tabla.start(now);
+        tabla.stop(now + 0.28);
+      }
+    }
+
+    function startSacredAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+
+        // Add Temple Hall Reverb
+        const convolver = audioCtx.createConvolver();
+        convolver.buffer = createReverbImpulse(audioCtx, 2.0, 2.8);
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.setValueAtTime(0.32, audioCtx.currentTime);
+
+        masterGain.connect(audioCtx.destination);
+        masterGain.connect(convolver);
+        convolver.connect(wetGain);
+        wetGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (isPlaying) return;
+
+      isPlaying = true;
+      const bar = document.getElementById('music-bar');
+      bar.classList.add('playing');
+      document.getElementById('music-icon').textContent = '⏸';
+
+      playShankhCall();
+      startTanpuraDrone();
+
+      // Shri Ganesh Vandana ("Vakratunda Mahakaya" + "Jai Ganesh Deva" Raag Bhupali motif)
+      // Frequencies in C Major / Bilawal-Bhupali: Sa=261.63, Re=293.66, Ga=329.63, Ma=349.23, Pa=392.00, Dha=440.00, Ni=493.88, Sa'=523.25
+      const ganeshVandanaSequence = [
+        // Va-kra-tun-da Ma-ha-ka-ya
+        { f: 329.63, d: 0.55, bell: true,  tabla: true  }, // Ga
+        { f: 329.63, d: 0.45, bell: false, tabla: false }, // Ga
+        { f: 349.23, d: 0.55, bell: false, tabla: true  }, // Ma
+        { f: 392.00, d: 0.85, bell: true,  tabla: false }, // Pa
+        { f: 392.00, d: 0.55, bell: false, tabla: true  }, // Pa
+        { f: 440.00, d: 0.55, bell: false, tabla: false }, // Dha
+        { f: 392.00, d: 0.90, bell: true,  tabla: true  }, // Pa
+
+        // Sur-ya-ko-ti Sa-ma-pra-bha
+        { f: 349.23, d: 0.55, bell: false, tabla: true  }, // Ma
+        { f: 329.63, d: 0.55, bell: false, tabla: false }, // Ga
+        { f: 293.66, d: 0.55, bell: true,  tabla: true  }, // Re
+        { f: 329.63, d: 0.85, bell: false, tabla: false }, // Ga
+        { f: 293.66, d: 0.55, bell: false, tabla: true  }, // Re
+        { f: 261.63, d: 1.15, bell: true,  tabla: true  }, // Sa
+
+        // Nir-vigh-nam Ku-ru Me De-va
+        { f: 392.00, d: 0.55, bell: true,  tabla: true  }, // Pa
+        { f: 440.00, d: 0.55, bell: false, tabla: false }, // Dha
+        { f: 493.88, d: 0.55, bell: false, tabla: true  }, // Ni
+        { f: 523.25, d: 0.95, bell: true,  tabla: false }, // Sa'
+        { f: 493.88, d: 0.55, bell: false, tabla: true  }, // Ni
+        { f: 440.00, d: 0.55, bell: false, tabla: false }, // Dha
+        { f: 392.00, d: 0.95, bell: true,  tabla: true  }, // Pa
+
+        // Sar-va-kar-ye-shu Sar-va-da (Jai Ganesh Deva cadence)
+        { f: 440.00, d: 0.50, bell: false, tabla: true  }, // Dha
+        { f: 392.00, d: 0.50, bell: false, tabla: false }, // Pa
+        { f: 349.23, d: 0.50, bell: true,  tabla: true  }, // Ma
+        { f: 329.63, d: 0.65, bell: false, tabla: false }, // Ga
+        { f: 293.66, d: 0.65, bell: false, tabla: true  }, // Re
+        { f: 261.63, d: 1.45, bell: true,  tabla: true  }  // Sa
+      ];
+
+      let step = 0;
+      function scheduleNextNote() {
+        if (!isPlaying) return;
+        const note = ganeshVandanaSequence[step % ganeshVandanaSequence.length];
+        playBansuriAndBell(note.f, note.d, note.bell, note.tabla);
+        step++;
+        melodyTimer = setTimeout(scheduleNextNote, note.d * 1000);
+      }
+
+      setTimeout(scheduleNextNote, 900);
+    }
+
+    function toggleAudio() {
+      if (!isPlaying) {
+        startSacredAudio();
+      } else {
+        isPlaying = false;
+        clearTimeout(melodyTimer);
+        stopTanpuraDrone();
+        const bar = document.getElementById('music-bar');
+        bar.classList.remove('playing');
+        document.getElementById('music-icon').textContent = '▶';
+      }
+    }
+
+    function openInvitation() {
+      document.getElementById('welcome-curtain').classList.add('hidden');
+      startSacredAudio();
+      initScratchCard();
+    }
+
+    /* 2. Interactive Scratch Card Logic */
+    let scratchRevealed = false;
+
+    function initScratchCard() {
+      const canvas = document.getElementById('scratch-canvas');
+      const box = document.getElementById('scratch-box');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = box.offsetWidth;
+      canvas.height = box.offsetHeight;
+
+      // Golden Foil Gradient Cover
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#c79928');
+      grad.addColorStop(0.35, '#fce38a');
+      grad.addColorStop(0.7, '#d4af37');
+      grad.addColorStop(1, '#9e7316');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Decorative pattern on scratch foil
+      ctx.strokeStyle = 'rgba(70, 35, 5, 0.25)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+
+      ctx.fillStyle = '#3b1507';
+      ctx.font = 'bold 18px Poppins, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ शुभ तारीख देखने के लिए ✨', canvas.width / 2, canvas.height / 2 - 6);
+      ctx.font = '600 14px Poppins, sans-serif';
+      ctx.fillText('यहाँ स्क्रैच (Scratch) करें', canvas.width / 2, canvas.height / 2 + 20);
+
+      let isDrawing = false;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function scratch(e) {
+        if (!isDrawing || scratchRevealed) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+        checkScratchPercentage();
+      }
+
+      function checkScratchPercentage() {
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparentPixels = 0;
+        for (let i = 3; i < imageData.length; i += 32) {
+          if (imageData[i] === 0) transparentPixels++;
+        }
+        const totalSampled = imageData.length / 32;
+        if (transparentPixels / totalSampled > 0.42) {
+          revealAllScratch();
+        }
+      }
+
+      canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { isDrawing = false; });
+
+      canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+      window.addEventListener('touchend', () => { isDrawing = false; });
+    }
+
+    function revealAllScratch() {
+      if (scratchRevealed) return;
+      scratchRevealed = true;
+      const canvas = document.getElementById('scratch-canvas');
+      canvas.classList.add('revealed');
+      document.getElementById('skip-scratch').style.display = 'none';
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 70,
+          spread: 65,
+          origin: { y: 0.6 },
+          colors: ['#ffe28a', '#d4af37', '#ff7b00', '#ffffff']
+        });
+      }
+    }
+
+    /* 3. Live Countdown to 20 January 2027, 09:00 AM IST */
+    const targetDate = new Date('2027-01-20T09:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<div style="grid-column: span 4; text-align:center; color: var(--gold-light); font-weight:600;">शुभ गृह प्रवेश उत्सव प्रारंभ हो चुका है! 🙏</div>';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = days;
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* 4. Download Calendar (.ics) */
+    function downloadCalendar() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Griha Pravesh Invitation//HI',
+        'BEGIN:VEVENT',
+        'DTSTART:20270120T033000Z',
+        'DTEND:20270120T163000Z',
+        'SUMMARY:गृह प्रवेश पूजा एवं प्रीतिभोज - साह परिवार',
+        'DESCRIPTION:रुद्राभिषेक एवं गृह-प्रवेश पूजा (प्रातः 9:00 बजे से) एवं संध्या प्रीतिभोज (6:00 बजे से)। विनीत: अनिल कुमार साह',
+        'LOCATION:साहू चौक, न्यू बाईपास (NH-22), ग्राम-मधुबनी, पो०-पताही, मुजफ्फरपुर, बिहार',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Griha_Pravesh_20_Jan_2027.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /* 5. Floating Marigold Petals Animation */
+    const pCanvas = document.getElementById('petals-canvas');
+    const pCtx = pCanvas.getContext('2d');
+    let petals = [];
+
+    function resizePetals() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizePetals);
+    resizePetals();
+
+    for (let i = 0; i < 24; i++) {
+      petals.push({
+        x: Math.random() * pCanvas.width,
+        y: Math.random() * pCanvas.height,
+        r: Math.random() * 5 + 3,
+        speedY: Math.random() * 0.8 + 0.3,
+        speedX: Math.random() * 0.6 - 0.3,
+        angle: Math.random() * 360,
+        color: Math.random() > 0.4 ? 'rgba(255, 165, 0, 0.38)' : 'rgba(255, 215, 0, 0.32)'
+      });
+    }
+
+    function animatePetals() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      petals.forEach(p => {
+        pCtx.save();
+        pCtx.translate(p.x, p.y);
+        pCtx.rotate((p.angle * Math.PI) / 180);
+        pCtx.fillStyle = p.color;
+        pCtx.beginPath();
+        pCtx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.angle += 1;
+
+        if (p.y > pCanvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * pCanvas.width;
+        }
+      });
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+    /* 6. Smooth Scroll Reveal Observer */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-section').forEach(sec => revealObserver.observe(sec));
+
+    window.addEventListener('load', initScratchCard);
+  </script>
+</body>
+</html>
